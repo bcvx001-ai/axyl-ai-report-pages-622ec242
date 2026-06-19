@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 활용 QA 검증 준비 — 진행 방식과 결과 보고</title>
+<style>
+  :root{--navy:#1f3a5f;--navy2:#16263f;--blue:#2f6fdb;--blue-soft:#eaf1fc;--ink:#1c2530;--muted:#5b6776;
+    --bg:#f6f8fb;--card:#fff;--border:#e2e8f0;--ok:#1f9d63;--warn:#d98a00;--radius:14px;
+    --shadow:0 1px 3px rgba(16,30,54,.08),0 8px 24px rgba(16,30,54,.05);}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.65;font-size:15.5px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  header.top{background:linear-gradient(180deg,#16263f,#1f3a5f);color:#fff;padding:44px 0 36px}
+  header.top .tag{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#cfe0fb;border-radius:999px;padding:4px 12px;font-size:12.5px;margin-bottom:14px}
+  header.top h1{margin:0 0 8px;font-size:30px;letter-spacing:-.5px}
+  header.top p{margin:0;color:#c5d4ea;font-size:16px}
+  section{padding:38px 0;border-bottom:1px solid var(--border)}
+  h2{font-size:21px;margin:0 0 16px;color:var(--navy);display:flex;align-items:center;gap:9px}
+  h2 .n{display:inline-flex;width:28px;height:28px;background:var(--blue);color:#fff;border-radius:8px;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+  .lead{color:var(--muted);margin:-6px 0 18px;font-size:15px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:780px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{padding:18px 16px;text-align:center}
+  .stat .big{font-size:34px;font-weight:800;color:var(--navy);line-height:1.1}
+  .stat .lbl{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .stat .sub{font-size:11px;color:var(--blue);margin-top:3px;font-weight:700}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:780px){.grid2{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#f0f4f9;color:var(--navy)}
+  .role-ai{color:var(--blue);font-weight:600}.role-h{color:var(--warn);font-weight:600}
+  ul.clean{margin:6px 0;padding-left:18px}ul.clean li{margin:6px 0}
+  .pill2{display:inline-block;font-size:12px;background:var(--blue-soft);color:var(--blue);border-radius:7px;padding:3px 9px;margin:2px}
+  .callout{background:var(--blue-soft);border:1px solid #cfe0fb;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:14px}
+  .callout.warn{background:#fff7e9;border-color:#f0d9a8}
+  .deliv{padding:14px 18px}.deliv b{color:var(--navy)}
+  footer{padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:780px){.twocol{grid-template-columns:1fr}}
+  .box{padding:16px 18px}
+  .box h4{margin:0 0 8px;font-size:15px}
+  .box.eff h4{color:var(--ok)}.box.lim h4{color:var(--warn)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="tag">QA 검증 준비 · 결과 보고</span>
+  <h1>AI 활용 QA 검증 준비 — 진행 방식과 결과</h1>
+  <p>Hive Axyl 신규 플랫폼 · 제품 출시 전 명세 기반 준비 · 2026-06-18</p>
+</div></header>
+
+<!-- 요약 -->
+<section><div class="wrap">
+  <h2><span class="n">0</span> 한눈 요약</h2>
+  <p class="lead">기획 문서만 있는 단계에서, AI 다중 에이전트로 "테스트 준비물"을 만들고 스스로 점검·보완했습니다.</p>
+  <div class="stats">
+    <div class="card stat"><div class="big">100+</div><div class="lbl">정독한 기획 문서</div><div class="sub">7개 도메인</div></div>
+    <div class="card stat"><div class="big">996</div><div class="lbl">테스트 케이스</div><div class="sub">+213 보완</div></div>
+    <div class="card stat"><div class="big">81%</div><div class="lbl">초기 커버리지</div><div class="sub">→ 빠진 42개 보완</div></div>
+    <div class="card stat"><div class="big">8 / 60+</div><div class="lbl">워크플로우 / AI 에이전트</div><div class="sub">병렬 자동화</div></div>
+  </div>
+  <div class="callout">핵심: AI는 <b>문서 정독·케이스 생성·커버리지 감사·품질 비평</b>까지 빠르게 했고, <b>스펙 동결·환경·계정·제품 실물·최종 판단</b>은 사람 몫으로 명확히 분리했습니다.</div>
+</div></section>
+
+<!-- 1 배경 -->
+<section><div class="wrap">
+  <h2><span class="n">1</span> 배경 · 목적</h2>
+  <ul class="clean">
+    <li><b>상황</b>: Hive Axyl은 차세대 Headless 플랫폼으로, <b>제품(샘플앱·콘솔)이 아직 안 나온</b> 기획 단계.</li>
+    <li><b>문제</b>: 기획 문서가 100개 이상이라 사람이 다 읽고 테스트를 설계하면 수일~수주 소요. 문서 간 모순·빈칸도 많음.</li>
+    <li><b>목적</b>: 제품이 나오기 전에 <b>"명세 기반 테스트 케이스(기반 자료)"</b>를 미리 만들어, 제품이 나오면 곧바로 검증에 착수할 수 있게 준비.</li>
+  </ul>
+</div></section>
+
+<!-- 2 방식 -->
+<section><div class="wrap">
+  <h2><span class="n">2</span> AI를 어떻게 활용했나</h2>
+  <p class="lead">단일 챗봇이 아니라, 작업을 쪼개 여러 AI 에이전트가 병렬로 처리하는 "워크플로우" 방식.</p>
+  <div class="card" style="padding:16px;margin-bottom:16px">
+  <svg viewBox="0 0 960 150" width="100%" role="img" aria-label="AI 파이프라인" style="font-family:inherit">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6776"/></marker></defs>
+    <style>.b{fill:#eaf1fc;stroke:#2f6fdb;stroke-width:1.5;rx:10}.t{fill:#1f3a5f;font-size:13.5px;font-weight:700}.s{fill:#5b6776;font-size:10.5px}.l{stroke:#5b6776;stroke-width:1.6;fill:none}</style>
+    <g>
+      <rect class="b" x="8" y="40" width="150" height="64" rx="10"/><text class="t" x="83" y="66" text-anchor="middle">① 문서 정독</text><text class="s" x="83" y="84" text-anchor="middle">도메인별 병렬 읽기</text>
+      <line class="l" x1="158" y1="72" x2="190" y2="72" marker-end="url(#a)"/>
+      <rect class="b" x="192" y="40" width="150" height="64" rx="10"/><text class="t" x="267" y="66" text-anchor="middle">② 케이스 생성</text><text class="s" x="267" y="84" text-anchor="middle">동작 위주 TC</text>
+      <line class="l" x1="342" y1="72" x2="374" y2="72" marker-end="url(#a)"/>
+      <rect class="b" x="376" y="40" width="150" height="64" rx="10"/><text class="t" x="451" y="66" text-anchor="middle">③ 커버리지 감사</text><text class="s" x="451" y="84" text-anchor="middle">빠진 기능 탐지</text>
+      <line class="l" x1="526" y1="72" x2="558" y2="72" marker-end="url(#a)"/>
+      <rect class="b" x="560" y="40" width="150" height="64" rx="10"/><text class="t" x="635" y="66" text-anchor="middle">④ 품질 비평</text><text class="s" x="635" y="84" text-anchor="middle">critic 적대적 검토</text>
+      <line class="l" x1="710" y1="72" x2="742" y2="72" marker-end="url(#a)"/>
+      <rect class="b" x="744" y="40" width="150" height="64" rx="10" style="fill:#eafaf1;stroke:#138a52"/><text class="t" x="819" y="66" text-anchor="middle" fill="#0f6e41">⑤ 보완</text><text class="s" x="819" y="84" text-anchor="middle">빠진 곳 채움</text>
+    </g>
+  </svg>
+  </div>
+  <h4 style="margin:0 0 8px;color:var(--navy)">사람 vs AI 역할 분담</h4>
+  <table>
+    <tr><th>단계</th><th>AI가 한 일</th><th>사람이 할 일</th></tr>
+    <tr><td>문서 파악</td><td class="role-ai">100+ 문서 병렬 정독·구조화·요약</td><td class="role-h">우선순위·범위 결정</td></tr>
+    <tr><td>케이스 작성</td><td class="role-ai">동작 위주 TC 996건 생성(표준 양식)</td><td class="role-h">양식 승인·표현 검수</td></tr>
+    <tr><td>점검</td><td class="role-ai">커버리지 감사·품질 비평·보완</td><td class="role-h">결과 확인·취사선택</td></tr>
+    <tr><td>실검증</td><td class="role-ai">(제품 후) unified-verify가 화면 직접 확인</td><td class="role-h">스펙 동결·환경·계정·제품 준비</td></tr>
+  </table>
+</div></section>
+
+<!-- 3 결과 -->
+<section><div class="wrap">
+  <h2><span class="n">3</span> 무엇이 나왔나 (결과)</h2>
+  <div class="twocol">
+    <div class="card box">
+      <h4 style="color:var(--navy)">수치</h4>
+      <ul class="clean">
+        <li>테스트 케이스 <b>783 → 996건</b> (커버리지 감사 후 빠진 42개 등 보완 213건)</li>
+        <li>도메인 <b>7개</b> 전부 표준 엑셀 시트화</li>
+        <li>문서 모순·미결 <b>13건</b>을 질의서로 정리(팀 확인용)</li>
+        <li>초기 커버리지 <b>81%</b> → 보완 반영</li>
+      </ul>
+    </div>
+    <div class="card box">
+      <h4 style="color:var(--navy)">산출물 (11종)</h4>
+      <ul class="clean">
+        <li><b>테스트 케이스</b>: 전체 엑셀(996), 인증 엑셀</li>
+        <li><b>온보딩</b>: 제품개요 HTML, PPT</li>
+        <li><b>점검</b>: 검증준비 점검 리포트(커버리지·품질·체크리스트)</li>
+        <li><b>준비</b>: 질의서, 스코프표(초안), v4 차이 매핑, 시작 안내</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">도메인별 케이스 수: <span class="pill2">인증 233</span><span class="pill2">결제 97</span><span class="pill2">푸시 135</span><span class="pill2">우편함 157</span><span class="pill2">접근제어 110</span><span class="pill2">프로젝트설정 142</span><span class="pill2">콘솔공통 122</span></div>
+</div></section>
+
+<!-- 4 효과/한계 -->
+<section><div class="wrap">
+  <h2><span class="n">4</span> 효과 &amp; 한계</h2>
+  <div class="twocol">
+    <div class="card box eff">
+      <h4>✅ 효과</h4>
+      <ul class="clean">
+        <li><b>속도</b>: 사람이 수일~수주 걸릴 문서 정독·케이스 설계를 수 시간 내 초안화</li>
+        <li><b>일관성</b>: 전 도메인 동일 양식·동일 관점</li>
+        <li><b>누락 자동 발견</b>: 커버리지 감사로 빠진 기능 42개를 구체적으로 식별</li>
+        <li><b>적대적 검증</b>: critic 에이전트가 애매·중복·검증불가 케이스 지적</li>
+      </ul>
+    </div>
+    <div class="card box lim">
+      <h4>⚠️ 한계 (사람이 채울 부분)</h4>
+      <ul class="clean">
+        <li><b>스펙 변동</b>: 문서가 "변경 가능" 상태 — 동결 전엔 케이스도 임시</li>
+        <li><b>환경·계정·제품</b>: 실제 테스트는 환경/계정/제품 실물이 있어야 가능</li>
+        <li><b>최종 판단</b>: 우선순위·범위·정답 확정은 사람 몫</li>
+        <li><b>산출물 성격</b>: AI 결과는 "기반 자료/초안" → 검수 후 사용</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5 결론 -->
+<section style="border-bottom:none"><div class="wrap">
+  <h2><span class="n">5</span> 결론 · 다음 단계</h2>
+  <ul class="clean">
+    <li><b>결론</b>: "문서·케이스 준비"는 AI로 거의 완료. 이제 실제 검증 시작을 막는 건 <b>팀·제품 쪽</b>(스펙 동결·질의 답변·환경/계정·제품 실물).</li>
+    <li><b>다음 1</b>: 질의서 13건 답변 수령 → 보류 케이스 확정.</li>
+    <li><b>다음 2</b>: PO/PM과 스코프(1차/2차/제외) 확정, 테스트 환경·계정 발급.</li>
+    <li><b>다음 3</b>: 제품(샘플앱·콘솔) 나오면 <b>unified-verify</b>로 이 케이스 기준 실검증 착수.</li>
+  </ul>
+  <div class="callout">한 줄 정리: <b>AI가 "준비의 80%"(문서·케이스·점검)를 빠르게 끝냈고</b>, 나머지 20%(스펙·환경·제품·판단)는 사람이 이어받으면 됩니다.</div>
+</div></section>
+
+<footer><div class="wrap">AI 활용 QA 검증 준비 보고서 · Hive Axyl · 2026-06-18 · 동반: Axyl-전체-테스트케이스.xlsx / Axyl-검증준비-점검리포트.md</div></footer>
+</body>
+</html>
